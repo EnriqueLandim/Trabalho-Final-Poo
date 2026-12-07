@@ -1,11 +1,12 @@
 # Guardiões da Relíquia
 
 Aventura tática por turnos, de um jogador contra o computador, em **Java + Swing**.
-O guardião precisa vencer **três encontros seguidos** (Lagarto, Urso e Leão) para recuperar a relíquia.
-Cada inimigo tem um jeito próprio de lutar, e o jogo avisa o que ele vai fazer: quem presta atenção nos avisos
-gasta menos poções e faz mais pontos.
+O jogador precisa vencer **três encontros seguidos** (Lagarto, Urso e Leão) para recuperar a relíquia.
+Cada inimigo tem um jeito próprio de lutar, e o jogo dá dicas sobre o que ele vai fazer.
 
 Trabalho final de Programação Orientada a Objetos (FURB).
+
+Equipe: Enrique Santiago Steinert Landim e Manuel Lareo.
 
 ---
 
@@ -18,7 +19,7 @@ Trabalho final de Programação Orientada a Objetos (FURB).
 | Testes | JUnit 5 (`org.junit.jupiter`) |
 | Sistema | Windows (também roda em Linux e macOS) |
 
-Não usa internet, banco de dados, bibliotecas externas, threads, temporizadores nem `Thread.sleep`.
+Não usa internet, banco de dados, ou bibliotecas externas.
 
 ## 2. Estrutura da pasta
 
@@ -70,7 +71,7 @@ No Windows, abra o *Prompt de Comando* na pasta `dist` e digite:
 java -jar GuardioesDaReliquia.jar
 ```
 
-(Em muitos computadores basta dar dois cliques no `.jar`.)
+(Ou de maneira alternativa, clique com o botão direito no .jar criado, e clique para abrir com Java (TM) Plataform SE Binary)
 
 **Para testar o salvamento de exemplo:** *Jogo > Pasta de dados...* → escolha a pasta `exemplo` → *Jogo > Carregar partida*.
 Ela traz a Arqueira "Ana Lúcia" no encontro 2, contra o Urso, com 7 turnos jogados. O ranking de exemplo aparece em *Jogo > Ranking*.
@@ -226,22 +227,7 @@ configuração com acentos e espaços.
 mesmos números sempre) ou um `SorteioFixo` (classe dos testes que estende `Random` e devolve sempre o mesmo número:
 0 = todo sorteio favorável, 99 = todo sorteio desfavorável).
 
-## 10. Onde cada item do enunciado está
-
-| Enunciado | Onde está no código |
-|---|---|
-| 2. Três encontros, três classes, vitória/derrota, pontuação | `Partida.concluirTurno`, `Partida.calcularPontuacao`, `Guerreiro/Arqueiro/Mago` |
-| 3. Turno = ação do jogador + ação do inimigo; inválida não gasta turno | `Partida.atacar/defender/usarHabilidade/usarPocao` → `concluirTurno` |
-| 4. Fórmulas, limites de vida, poções, estados, ranking | `Regras`, `Personagem.receberDano/curar`, `Inventario`, `Partida.sortearRecompensa`, `EstadoPartida`, `EntradaRanking` |
-| 4. Dois ou mais inimigos com decisões diferentes | `Lagarto.agir`, `Urso.agir`, `Leao.agir` |
-| 5. Abstrata, herança, polimorfismo, composição, pacotes | `Personagem`, `Inimigo`, `Partida`; diagrama em `docs/` |
-| 6. Exceções próprias, validar antes de alterar, carregamento íntegro | `AcaoInvalidaException`, `NomeInvalidoException`, `PersistenciaException`, `JanelaPrincipal.carregar` |
-| 7. Swing, botões por estado, histórico, sem threads | `JanelaPrincipal.atualizarTela`, `executar`, `registrar` |
-| 8. Pasta configurável, formato com versão, gravação segura | `Configuracao`, `ArquivoPartida`, `ArquivoRanking` |
-| 9. Javadoc e .jar | `docs/javadoc/index.html`, `dist/GuardioesDaReliquia.jar` |
-| 10. JUnit | `test/guardioes` (seção 9 acima) |
-
-## 11. Decisões de design (e por quê)
+## 10. Decisões de design (e por quê)
 
 Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem crescer em classes.
 
@@ -250,8 +236,7 @@ Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem 
    No código é um único método polimórfico, `getAviso()`. Ele não guarda nenhuma decisão: só calcula a dica a partir do
    estado atual. A decisão acontece em `agir`, no mesmo turno, como o enunciado exige.
 2. **Três formas diferentes de decidir.** O Lagarto decide pela própria vida, o Urso pelo sorteio e pela vida do herói,
-   o Leão por um ciclo fixo. Assim o enunciado ("decisões diferentes") é cumprido com comportamentos que se percebem
-   jogando, não só com números diferentes.
+   o Leão por um ciclo fixo.
 3. **Herói fraco a 1/3 da vida.** Deixar a vida cair demais contra o Urso é castigado com a Patada Pesada garantida.
    A conta é `vida * 3 <= vidaMaxima` para não usar divisão (com `int`, `vidaMaxima / 3` arredondaria para baixo).
 4. **Recurso volta só pela metade entre encontros.** Se voltasse inteiro, não haveria motivo para economizar a
@@ -260,27 +245,18 @@ Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem 
    antes de vencer e recarrega para tentar de novo recebe o MESMO resultado: não dá para "recarregar até dar sorte".
    Isso só funciona porque o jogo salva o objeto inteiro, inclusive o `Random`.
 6. **Bônus por poção que sobrou.** Sem ele, a estratégia ótima seria gastar todas as poções. Com ele, vencer sem
-   precisar delas vale mais.
+   precisar delas vale mais no final.
 7. **Ação inválida × ação ruim.** Ação inválida (sem poção, sem recurso, vida cheia) é recusada e não gasta turno.
    Já defender quando o inimigo vai ficar ofegante é só uma jogada ruim: é válida e gasta o turno.
 
-### O que ficou de fora de propósito
+### Ideias Descartadas de Design
 
 - **Arena com distância e movimento:** daria mais estratégia, mas multiplicaria as regras, as classes e os testes.
 - **Vários tipos de poção e de item:** uma poção só já cobre o requisito do inventário.
-- **Mais de um salvamento (slots):** o enunciado pede salvar e carregar; um arquivo, com gravação segura, basta.
+- **Mais de um salvamento (slots):** o enunciado pede pra salvar e carregar; um arquivo, com gravação segura já cumpre o requisito.
 
 ## 12. Como o código foi construído
 
-O código foi gerado com apoio de IA e revisado para seguir os padrões trabalhados na disciplina, para que cada
-parte possa ser explicada:
+O código foi revisado para seguir os padrões trabalhados na disciplina, e para realizar verificação de estrutura, sintaxe e lógica do código.
 
-- exceções próprias `extends Exception` (checked), como `NumeroMenorIgualZeroException` das aulas;
-- arquivo texto com `PrintWriter` e `Scanner` em UTF-8 (slide 12) e serialização com `ObjectOutputStream`,
-  `ObjectInputStream`, `Serializable` e `serialVersionUID` (slide 13), lendo na mesma ordem da gravação;
-- `File`, `exists()`, `isDirectory()` e `mkdirs()` para a pasta de dados (slide 09);
-- "se o arquivo não existe, começa vazio" no ranking e gravação em temporário antes de substituir (exercício 10);
-- o modelo nunca imprime; a tela chama o modelo e mostra as mensagens.
-
-O que vai além do visto em aula foi mantido mínimo e está comentado no código: `Files.move` (troca do temporário pelo
-arquivo definitivo), `Comparable` (ordenação do ranking), *lambdas* nos botões e `SwingUtilities.invokeLater` no `main`.
+Também foi utilizado IA para ajudar na formatação e organização do ReadMe.
