@@ -1,0 +1,65 @@
+digraph Guardioes {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, bgcolor="white", pad=0.3];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_tela { label="pacote guardioes.tela (Swing)"; style="rounded"; color="#888888";
+    JanelaPrincipal [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+      <tr><td><b>JanelaPrincipal</b> extends JFrame</td></tr><hr/>
+      <tr><td align="left">- partida: Partida<br align="left"/>- pastaDados: File<br align="left"/></td></tr><hr/>
+      <tr><td align="left">- executar(AcaoDoJogo)<br align="left"/>- novaPartida() / salvar() / carregar()<br align="left"/>- mostrarRanking() / atualizarTela()<br align="left"/></td></tr></table>>];
+    Principal [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb"><tr><td><b>Principal</b></td></tr><hr/><tr><td align="left">+ main(String[])</td></tr></table>>];
+  }
+
+  subgraph cluster_dominio { label="pacote guardioes.dominio (regras, sem Swing)"; style="rounded"; color="#888888";
+    Partida [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6">
+      <tr><td><b>Partida</b></td></tr><hr/>
+      <tr><td align="left">- encontro: int<br align="left"/>- turnos: int<br align="left"/>- estado: EstadoPartida<br align="left"/>- sorteio: Random<br align="left"/></td></tr><hr/>
+      <tr><td align="left">+ atacar() / defender(): String<br align="left"/>+ usarHabilidade() / usarPocao(): String<br align="left"/>+ avancarEncontro(): String<br align="left"/>- sortearRecompensa(): String<br align="left"/>+ calcularPontuacao(): int<br align="left"/>+ isEncerrada() / estaConsistente()<br align="left"/>- concluirTurno(String): String<br align="left"/></td></tr></table>>];
+    Personagem [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e9f7ee">
+      <tr><td><i><b>Personagem</b></i> «abstract»</td></tr><hr/>
+      <tr><td align="left">- nome, vida, vidaMaxima<br align="left"/>- ataque, defesa<br align="left"/>- recurso, recursoMaximo, custoHabilidade<br align="left"/>- defendendo: boolean<br align="left"/></td></tr><hr/>
+      <tr><td align="left">+ atacar(Inimigo) / defender()<br align="left"/>+ usarHabilidade(Inimigo)<br align="left"/>+ receberDano(int) / curar(int)<br align="left"/>+ estaFraco(): boolean<br align="left"/><i>+ getClasse() / getNomeHabilidade()</i><br align="left"/><i># aplicarHabilidade(Inimigo)</i><br align="left"/></td></tr></table>>];
+    Guerreiro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e9f7ee"><tr><td><b>Guerreiro</b></td></tr><hr/><tr><td align="left"># aplicarHabilidade: Golpe Duplo</td></tr></table>>];
+    Arqueiro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e9f7ee"><tr><td><b>Arqueiro</b></td></tr><hr/><tr><td align="left"># aplicarHabilidade: Tiro Certeiro</td></tr></table>>];
+    Mago [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e9f7ee"><tr><td><b>Mago</b></td></tr><hr/><tr><td align="left"># aplicarHabilidade: Drenar Vida</td></tr></table>>];
+    Inimigo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdecec">
+      <tr><td><i><b>Inimigo</b></i> «abstract»</td></tr><hr/>
+      <tr><td align="left">- nome, vida, vidaMaxima<br align="left"/>- ataque, defesa<br align="left"/></td></tr><hr/>
+      <tr><td align="left"><i>+ agir(Personagem, Random): String</i><br align="left"/>+ getAviso(): String<br align="left"/>+ receberDano(int)<br align="left"/># curar(int)<br align="left"/># golpear(Personagem, int, String)<br align="left"/></td></tr></table>>];
+    Lagarto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdecec"><tr><td><b>Lagarto</b></td></tr><hr/><tr><td align="left">- caudaSolta: boolean</td></tr><hr/><tr><td align="left">+ agir: morde; solta a cauda 1x<br align="left"/>+ getAviso()<br align="left"/></td></tr></table>>];
+    Urso [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdecec"><tr><td><b>Urso</b></td></tr><hr/><tr><td align="left">+ agir: sorteio 30%<br align="left"/>  ou herói fraco<br align="left"/></td></tr></table>>];
+    Leao [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdecec"><tr><td><b>Leao</b></td></tr><hr/><tr><td align="left">- acoesRealizadas: int</td></tr><hr/><tr><td align="left">+ agir: ciclo de 4 (bote)<br align="left"/>+ getAviso()<br align="left"/></td></tr></table>>];
+    Inventario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6"><tr><td><b>Inventario</b></td></tr><hr/><tr><td align="left">- pocoes: int</td></tr><hr/><tr><td align="left">+ consumirPocao()<br align="left"/>+ adicionarPocao()<br align="left"/></td></tr></table>>];
+    EstadoPartida [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td>«enum» <b>EstadoPartida</b></td></tr><hr/><tr><td align="left">EM_COMBATE<br align="left"/>ENTRE_ENCONTROS<br align="left"/>VITORIA / DERROTA<br align="left"/></td></tr></table>>];
+    EntradaRanking [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>EntradaRanking</b></td></tr><hr/><tr><td align="left">- nome, classe, resultado<br align="left"/>- pontuacao, turnos<br align="left"/></td></tr><hr/><tr><td align="left">+ compareTo(EntradaRanking)</td></tr></table>>];
+    Regras [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>Regras</b></td></tr><hr/><tr><td align="left">+ calcularDano(ataque, defesa)</td></tr></table>>];
+    Excecoes [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>AcaoInvalidaException</b></td></tr><tr><td><b>NomeInvalidoException</b></td></tr><tr><td>extends Exception</td></tr></table>>];
+  }
+
+  subgraph cluster_persistencia { label="pacote guardioes.persistencia (arquivos)"; style="rounded"; color="#888888";
+    ArquivoPartida [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#efeafa"><tr><td><b>ArquivoPartida</b></td></tr><hr/><tr><td align="left">- arquivo: File (partida.sav)</td></tr><hr/><tr><td align="left">+ salvar(Partida)<br align="left"/>+ carregar(): Partida<br align="left"/></td></tr></table>>];
+    ArquivoRanking [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#efeafa"><tr><td><b>ArquivoRanking</b></td></tr><hr/><tr><td align="left">- arquivo: File (ranking.txt)</td></tr><hr/><tr><td align="left">+ listar(): List<br align="left"/>+ adicionar(EntradaRanking)<br align="left"/></td></tr></table>>];
+    Configuracao [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#efeafa"><tr><td><b>Configuracao</b></td></tr><hr/><tr><td align="left">+ lerPastaDados(): File<br align="left"/>+ gravarPastaDados(File)<br align="left"/>+ prepararPasta(File)<br align="left"/></td></tr></table>>];
+    PersistenciaException [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#efeafa"><tr><td><b>PersistenciaException</b></td></tr><tr><td>extends Exception</td></tr></table>>];
+  }
+
+  // herança (seta vazada)
+  edge [arrowhead=onormal, style=solid, color="#2f6f3f"];
+  Guerreiro -> Personagem; Arqueiro -> Personagem; Mago -> Personagem;
+  edge [color="#8a2f2f"];
+  Lagarto -> Inimigo; Urso -> Inimigo; Leao -> Inimigo;
+
+  // composição (losango cheio no lado do todo)
+  edge [arrowhead=none, arrowtail=diamond, dir=back, color="#7a5a10"];
+  Partida -> Personagem [label=" 1"]; Partida -> Inimigo [label=" 1 (atual)"]; Partida -> Inventario [label=" 1"];
+
+  // associação / dependência
+  edge [arrowhead=vee, arrowtail=none, dir=forward, style=dashed, color="#555555"];
+  Partida -> EstadoPartida; Principal -> JanelaPrincipal [label=" cria"];
+  JanelaPrincipal -> Partida [style=solid, label=" usa"];
+  JanelaPrincipal -> ArquivoPartida; JanelaPrincipal -> ArquivoRanking; JanelaPrincipal -> Configuracao;
+  ArquivoPartida -> Partida [label=" serializa"]; ArquivoRanking -> EntradaRanking [label=" lê/grava"];
+  EntradaRanking -> Partida [label=" criada a partir de"];
+  Personagem -> Inimigo [label=" ataca"]; Inimigo -> Personagem [label=" ataca", constraint=false];
+}

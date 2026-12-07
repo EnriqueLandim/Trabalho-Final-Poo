@@ -1,0 +1,4 @@
+RANKING-GUARDIOES;1
+Ana Lúcia;Arqueiro;893;15;Vitória
+João;Guerreiro;871;17;Vitória
+Bia;Mago;182;9;Derrota
