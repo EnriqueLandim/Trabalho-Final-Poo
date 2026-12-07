@@ -255,7 +255,7 @@ Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem 
 - **Vários tipos de poção e de item:** uma poção só já cobre o requisito do inventário.
 - **Mais de um salvamento (slots):** o enunciado pede pra salvar e carregar; um arquivo, com gravação segura já cumpre o requisito.
 
-## 12. Como o código foi construído
+## 11. Como o código foi construído
 
 O código foi revisado para seguir os padrões trabalhados na disciplina, e para realizar verificação de estrutura, sintaxe e lógica do código.
 
