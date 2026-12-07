@@ -257,7 +257,6 @@ Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem 
 
 ## 11. Como o código foi construído
 
-<<<<<<< Updated upstream
 O código foi revisado com ajuda de IA para seguir os padrões trabalhados nas aulas, e para realizar verificação de estrutura, sintaxe e lógica do código.
 
 Também foi utilizado IA para ajudar na formatação e organização do ReadMe.
@@ -265,4 +264,3 @@ Também foi utilizado IA para ajudar na formatação e organização do ReadMe.
 O código foi revisado com IA para seguir os padrões trabalhados nas aulas, e para realizar verificação de estrutura, sintaxe e lógica do código.
 
 Também foi utilizado IA para ajudar na formatação e organização do Readme.
->>>>>>> Stashed changes
