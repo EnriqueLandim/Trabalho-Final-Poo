@@ -257,6 +257,6 @@ Cada regra abaixo foi escolhida para o jogo ter alguma decisão de verdade, sem 
 
 ## 11. Como o código foi construído
 
-O código foi revisado com ajuda de IA para seguir os padrões trabalhados nas aulas, e para realizar verificação de estrutura, sintaxe e lógica do código.
+O código foi revisado com ajuda de IA apenas para realizar verificação de erros eventuais de estrutura, sintaxe ou lógica do código conforme a necessidade.
 
-Também foi utilizado IA para ajudar na formatação e organização do ReadMe.
+Também foi utilizado IA para ajudar na formatação e organização do ReadMe com base em uma versão original que havíamos feito, assim como reescrita de comentários e suas devidas formatações somente para exibição no JavaDocs.
