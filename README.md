@@ -201,7 +201,7 @@ Ordem: **maior pontuação**; empate → **menos turnos**; novo empate → **nom
 
 ## 9. Testes automatizados (JUnit 5)
 
-31 testes, em `test/guardioes`. Matriz do enunciado:
+31 testes, em `test/guardioes`.
 
 | Caso | Tipo | Teste |
 |---|---|---|
@@ -223,7 +223,7 @@ ordenação e desempate do ranking, ranking inválido, versão incompatível, pa
 incoerentes recusado, ranking e
 configuração com acentos e espaços.
 
-**Aleatoriedade controlada:** a `Partida` recebe o `Random` no construtor. Os testes passam `new Random(42)` (semente fixa →
+**Aleatoriedade controlada:** a `Partida` recebe o `Random` no construtor. Os testes passam `new Random(42)` (seed fixa →
 mesmos números sempre) ou um `SorteioFixo` (classe dos testes que estende `Random` e devolve sempre o mesmo número:
 0 = todo sorteio favorável, 99 = todo sorteio desfavorável).
 
